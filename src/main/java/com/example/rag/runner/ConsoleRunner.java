@@ -2,11 +2,13 @@ package com.example.rag.runner;
 
 import com.example.rag.rag.RagService;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.Scanner;
 
 @Component
+@Profile("!test")
 public class ConsoleRunner implements CommandLineRunner {
 
     private final RagService ragService;

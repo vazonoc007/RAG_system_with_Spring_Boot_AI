@@ -2,17 +2,18 @@ package com.example.rag.service;
 
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.stereotype.Service;
+import org.springframework.ai.chat.client.ChatClient;
 
 @Service
 public class AiService {
 
-    private final OllamaChatModel chatModel;
+    private final ChatClient chatClient;
 
     public AiService(OllamaChatModel chatModel) {
-        this.chatModel = chatModel;
+        this.chatClient = ChatClient.create(chatModel);
     }
 
     public String ask(String prompt) {
-        return chatModel.call(prompt);
+        return chatClient.prompt(prompt).call().content();
     }
 }

@@ -1,5 +1,6 @@
 package com.example.rag.rag;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
@@ -11,6 +12,9 @@ import java.util.List;
 @Component
 public class DocumentLoader {
 
+    @Value("${app.docs.path}")
+    private String docsPath;
+
     public List<String> loadDocuments() {
         List<String> documents = new ArrayList<>();
 
@@ -18,7 +22,7 @@ public class DocumentLoader {
             PathMatchingResourcePatternResolver resolver =
                     new PathMatchingResourcePatternResolver();
 
-            Resource[] resources = resolver.getResources("classpath:docs/*.txt");
+            Resource[] resources = resolver.getResources(docsPath);
 
             for (Resource resource : resources) {
                 String content = Files.readString(resource.getFile().toPath());
